@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AuraBlood | Premium Blood Donation</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* CSS Variables for Premium Theme */
+    :root {
+      --primary: #d32f2f;
+      --primary-dark: #b71c1c;
+      --primary-light: #ff6659;
+      --secondary: #1a1a2e;
+      --text-dark: #121212;
+      --text-light: #f5f5f5;
+      --bg-color: #0f0f13;
+      --glass-bg: rgba(26, 26, 46, 0.6);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      --card-bg: rgba(30, 30, 36, 0.7);
+      --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Reset & Typography */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-light);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+    }
+
+    /* Glassmorphism Header */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 20px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: var(--transition);
+    }
+
+    header.scrolled {
+      padding: 15px 5%;
+      background: rgba(15, 15, 19, 0.9);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .logo-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--primary);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95) rotate(-45deg); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7); }
+      70% { transform: scale(1) rotate(-45deg); box-shadow: 0 0 0 15px rgba(211, 47, 47, 0); }
+      100% { transform: scale(0.95) rotate(-45deg); box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    nav a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary-light);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(211, 47, 47, 0.6);
+      background: linear-gradient(135deg, var(--primary-light), var(--primary));
+    }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 10%;
+      background: linear-gradient(90deg, rgba(15, 15, 19, 0.95) 0%, rgba(15, 15, 19, 0.6) 50%, rgba(15, 15, 19, 0.3) 100%), url('hero-bg.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 600px;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s ease 0.5s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-size: 64px;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #fff, #aaa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(to right, var(--primary-light), var(--primary-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #ccc;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 100px 5%;
+      position: relative;
+      background: radial-gradient(circle at 50% 0%, #2a1114 0%, var(--bg-color) 60%);
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 42px;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: linear-gradient(135deg, rgba(211,47,47,0.1), transparent);
+      z-index: -1;
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.4), 0 0 20px rgba(211,47,47,0.2);
+      border-color: rgba(211, 47, 47, 0.3);
+    }
+
+    .feature-card:hover::before {
+      opacity: 1;
+    }
+
+    .card-icon {
+      font-size: 48px;
+      color: var(--primary);
+      margin-bottom: 20px;
+      display: inline-block;
+    }
+
+    .feature-card h3 {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    .feature-card p {
+      color: #aaa;
+      font-size: 16px;
+    }
+
+    /* Donation Form Section */
+    .donate-section {
+      padding: 100px 5%;
+      background: var(--bg-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .form-container {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 60px;
+      width: 100%;
+      max-width: 600px;
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-container::after {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(211,47,47,0.1) 0%, transparent 60%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .form-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .form-container h2 {
+      text-align: center;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .form-container p.subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 40px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 30px;
+    }
+
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 15px 20px;
+      background: rgba(0,0,0,0.3);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 16px;
+      font-family: 'Inter', sans-serif;
+      transition: var(--transition);
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .input-group select {
+      cursor: pointer;
+    }
+
+    /* Custom select arrow */
+    .select-wrapper {
+      position: relative;
+    }
+    .select-wrapper::after {
+      content: '▼';
+      position: absolute;
+      top: 50%;
+      right: 20px;
+      transform: translateY(-50%);
+      color: #aaa;
+      pointer-events: none;
+      font-size: 12px;
+    }
+
+    .input-group input:focus, .input-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 10px rgba(211,47,47,0.2);
+      background: rgba(0,0,0,0.5);
+    }
+
+    .input-group label {
+      position: absolute;
+      top: 50%;
+      left: 20px;
+      transform: translateY(-50%);
+      color: #888;
+      pointer-events: none;
+      transition: var(--transition);
+      font-size: 16px;
+    }
+
+    .input-group input:focus ~ label,
+    .input-group input:valid ~ label {
+      top: -10px;
+      left: 15px;
+      font-size: 12px;
+      color: var(--primary);
+      background: var(--bg-color);
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 16px;
+      font-size: 18px;
+      margin-top: 10px;
+    }
+
+    .btn-delete {
+      width: 100%;
+      padding: 16px;
+      font-size: 18px;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 4px 15px rgba(100, 100, 100, 0.2);
+    }
+
+    .btn-delete:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(100, 100, 100, 0.3);
+    }
+
+    /* Footer */
+    footer {
+      background: #08080a;
+      padding: 40px 5%;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-content p {
+      color: #666;
+      font-size: 14px;
+    }
+
+    /* Success Animation Screen */
+    .success-animation {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: linear-gradient(135deg, rgba(15, 15, 19, 0.98), rgba(25, 30, 50, 0.98));
+      z-index: 8000;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 30px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+      pointer-events: none;
+    }
+
+    .success-animation.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .success-animation.hide {
+      animation: fadeOutSuccess 0.8s ease forwards;
+    }
+
+    @keyframes fadeOutSuccess {
+      to {
+        opacity: 0;
+        visibility: hidden;
+      }
+    }
+
+    .success-message {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .success-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin: 0 auto 20px;
+      animation: successBounce 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 30px rgba(211, 47, 47, 0.6);
+    }
+
+    @keyframes successBounce {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    .success-message h2 {
+      font-size: 36px;
+      margin-bottom: 15px;
+      background: linear-gradient(to right, #fff, var(--primary-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .success-message p {
+      font-size: 18px;
+      color: #aaa;
+      margin-bottom: 10px;
+    }
+
+    .success-circular-animation {
+      position: absolute;
+      width: 400px;
+      height: 250px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 0;
+    }
+
+    .success-circular-animation::before {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 250px;
+      left: 0;
+      top: 0;
+      border: 3px solid transparent;
+      border-radius: 50%;
+      background: linear-gradient(90deg, 
+        transparent 0%,
+        rgba(211, 47, 47, 0.8) 25%,
+        rgba(211, 47, 47, 0.4) 50%,
+        rgba(211, 47, 47, 0.8) 75%,
+        transparent 100%
+      );
+      animation: successCirculate 3s ease-in-out infinite;
+      filter: blur(2px);
+    }
+
+    @keyframes successCirculate {
+      0% {
+        transform: rotate(0deg);
+        opacity: 0.3;
+      }
+      50% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: rotate(360deg);
+        opacity: 0.3;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 48px; }
+      nav { display: none; }
+      .form-container { padding: 40px 20px; }
+    }
+
+    /* Splash Screen */
+    .splash-screen {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: var(--bg-color);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    .splash-logo {
+      font-family: 'Outfit', sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      text-shadow: 0 0 20px rgba(211, 47, 47, 0.3);
+      letter-spacing: -0.5px;
+    }
+    .splash-logo span { color: var(--primary); }
+    .splash-icon {
+      width: 40px; height: 40px;
+      background: var(--primary);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      animation: heartbeat 1.2s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+      box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7);
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.5); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { 
+        transform: scale(0.95) rotate(-45deg);
+        filter: drop-shadow(0 0 8px rgba(211, 47, 47, 0.4));
+      }
+      14% { 
+        transform: scale(1.05) rotate(-45deg);
+        filter: drop-shadow(0 0 16px rgba(211, 47, 47, 0.7));
+      }
+      28% { 
+        transform: scale(0.95) rotate(-45deg);
+        filter: drop-shadow(0 0 8px rgba(211, 47, 47, 0.4));
+      }
+      42% { 
+        transform: scale(1.08) rotate(-45deg);
+        filter: drop-shadow(0 0 16px rgba(211, 47, 47, 0.7));
+      }
+    }
+
+    /* Professional Blood Circulation Animation */
+    .splash-logo {
+      position: relative;
+      z-index: 2;
+    }
+
+    .splash-logo::before {
+      content: '';
+      position: absolute;
+      width: 320px;
+      height: 100px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border: 2.5px solid transparent;
+      border-radius: 50%;
+      background: linear-gradient(90deg, 
+        transparent 0%,
+        rgba(211, 47, 47, 0.8) 25%,
+        rgba(211, 47, 47, 0.4) 50%,
+        rgba(211, 47, 47, 0.8) 75%,
+        transparent 100%
+      );
+      background-position: 0 0;
+      background-size: 200% 100%;
+      animation: bloodCirculate 3.5s ease-in-out infinite;
+      filter: blur(1px);
+    }
+
+    .splash-logo::after {
+      content: '';
+      position: absolute;
+      width: 280px;
+      height: 85px;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      border: 1.5px solid rgba(211, 47, 47, 0.3);
+      border-radius: 50%;
+      background: transparent;
+      animation: bloodCirculate 3.5s ease-in-out infinite reverse;
+      filter: blur(0.5px);
+    }
+
+    @keyframes bloodCirculate {
+      0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+        opacity: 0.2;
+        filter: blur(1px);
+      }
+      25% {
+        opacity: 0.6;
+        filter: blur(1.5px);
+      }
+      50% {
+        transform: translate(-50%, -50%) rotate(180deg);
+        opacity: 0.8;
+        filter: blur(1px);
+      }
+      75% {
+        opacity: 0.5;
+        filter: blur(1.5px);
+      }
+      100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+        opacity: 0.2;
+        filter: blur(1px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Splash Screen -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-logo">
+      <div class="splash-icon"></div>
+      <span>Aura<span style="color: var(--primary);">Blood</span></span>
+    </div>
+  </div>
+
+  <!-- Success Animation -->
+  <div class="success-animation" id="successAnimation">
+    <div class="success-circular-animation"></div>
+    <div class="success-message">
+      <div class="success-icon">✓</div>
+      <h2>Success!</h2>
+      <p id="successText">Registration completed successfully</p>
+      <p style="color: #666; font-size: 14px;">Redirecting in 3 seconds...</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header id="header">
+    <a href="#" class="logo">
+      <div class="logo-icon"></div>
+      Aura<span>Blood</span>
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#features">Why Donate?</a>
+      <a href="#request">Request Blood</a>
+      <a href="dashboard.html" style="color: #ffb74d;">View Records</a>
+      <a href="#donate" class="btn-primary">Donate Now</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Your Blood Can <span>Save Lives</span></h1>
+      <p>Every drop counts. Join our premium network of donors and make a life-saving impact today. Experience a seamless and rewarding donation process.</p>
+      <a href="#donate" class="btn-primary" style="padding: 16px 40px; font-size: 18px;">Become a Donor</a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="features">
+    <h2 class="section-title">The Impact of Giving</h2>
+    <div class="cards-grid">
+      <div class="feature-card">
+        <div class="card-icon">🩸</div>
+        <h3>Save 3 Lives</h3>
+        <p>A single pint of blood can be separated into red cells, plasma, and platelets, potentially saving up to three lives.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">❤️</div>
+        <h3>Health Benefits</h3>
+        <p>Regular blood donation reduces the risk of heart disease and helps in generating new, healthy blood cells in your body.</p>
+      </div>
+      <div class="feature-card">
+        <div class="card-icon">🛡️</div>
+        <h3>Safe & Secure</h3>
+        <p>Our clinics follow the highest clinical standards with state-of-the-art equipment to ensure a completely safe experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registration Forms Section -->
+  <section id="donate" class="donate-section" style="flex-wrap: wrap; gap: 40px; align-items: flex-start;">
+    
+    <!-- Donor Form -->
+    <div class="form-container">
+      <div class="form-content">
+        <h2>Register as a Donor</h2>
+        <p class="subtitle">Join our elite community of lifesavers</p>
+        
+        <form id="donorForm">
+          <div class="input-group">
+            <input type="text" id="donorFullName" required autocomplete="off">
+            <label for="donorFullName">Full Name</label>
+          </div>
+          
+          <div class="input-group">
+            <input type="email" id="donorEmail" required autocomplete="off">
+            <label for="donorEmail">Email Address</label>
+          </div>
+          
+          <div class="input-group">
+            <input type="tel" id="donorPhone" required autocomplete="off">
+            <label for="donorPhone">Phone Number</label>
+          </div>
+          
+          <div class="input-group select-wrapper">
+            <select id="donorBloodGroup" required>
+              <option value="" disabled selected hidden>Select Blood Group</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary submit-btn">Confirm Registration</button>
+          <button type="reset" class="btn-delete" style="background: linear-gradient(135deg, #666, #444); margin-top: 15px;">Clear Form</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Receiver Form -->
+    <div class="form-container" id="request">
+      <div class="form-content">
+        <h2>Request Blood</h2>
+        <p class="subtitle">Submit a request to find a matching donor</p>
+        
+        <form id="receiverForm">
+          <div class="input-group">
+            <input type="text" id="receiverFullName" required autocomplete="off">
+            <label for="receiverFullName">Patient Full Name</label>
+          </div>
+          
+          <div class="input-group">
+            <input type="email" id="receiverEmail" required autocomplete="off">
+            <label for="receiverEmail">Contact Email</label>
+          </div>
+          
+          <div class="input-group">
+            <input type="tel" id="receiverPhone" required autocomplete="off">
+            <label for="receiverPhone">Contact Phone Number</label>
+          </div>
+          
+          <div class="input-group select-wrapper">
+            <select id="receiverBloodGroup" required>
+              <option value="" disabled selected hidden>Required Blood Group</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+            </select>
+          </div>
+          
+          <div class="input-group select-wrapper">
+            <select id="receiverUrgency" required>
+              <option value="" disabled selected hidden>Urgency Level</option>
+              <option value="Low">Low (Within a week)</option>
+              <option value="Medium">Medium (Within 48 hours)</option>
+              <option value="High">High (Immediate/Emergency)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary submit-btn" style="background: linear-gradient(135deg, #1976d2, #115293); box-shadow: 0 4px 15px rgba(25, 118, 210, 0.4);">Submit Request</button>
+          <button type="reset" class="btn-delete" style="background: linear-gradient(135deg, #666, #444); margin-top: 15px;">Clear Form</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+        <div class="logo-icon" style="width: 16px; height: 16px; animation: none;"></div>
+        Aura<span>Blood</span>
+      </div>
+      <p>&copy; 2026 AuraBlood Premium Donation Portal. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Show Success Animation
+    function showSuccessAnimation(message) {
+      const successAnimation = document.getElementById('successAnimation');
+      const successText = document.getElementById('successText');
+      successText.innerText = message;
+      successAnimation.classList.add('show');
+      
+      setTimeout(() => {
+        successAnimation.classList.add('hide');
+        setTimeout(() => {
+          successAnimation.classList.remove('show', 'hide');
+        }, 800);
+      }, 3000);
+    }
+
+    // Header Scroll Effect
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+
+    // Donor Form Submission
+    const donorForm = document.getElementById('donorForm');
+    const donorSuccessMsg = document.getElementById('donorSuccessMsg');
+    const donorSubmitBtn = donorForm.querySelector('.submit-btn');
+
+    donorForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const originalText = donorSubmitBtn.innerText;
+      donorSubmitBtn.innerText = 'Processing...';
+      donorSubmitBtn.style.opacity = '0.8';
+      
+      const payload = {
+        fullName: document.getElementById('donorFullName').value,
+        email: document.getElementById('donorEmail').value,
+        phone: document.getElementById('donorPhone').value,
+        bloodGroup: document.getElementById('donorBloodGroup').value
+      };
+
+      try {
+        const response = await fetch('http://localhost:8080/api/donors', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          donorForm.reset();
+        } else {
+          alert('Failed to register donor. Please try again.');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('An error occurred while connecting to the server.');
+      } finally {
+        donorSubmitBtn.innerText = originalText;
+        donorSubmitBtn.style.opacity = '1';
+      }
+    });
+
+    // Receiver Form Submission
+    const receiverForm = document.getElementById('receiverForm');
+    const receiverSuccessMsg = document.getElementById('receiverSuccessMsg');
+    const receiverSubmitBtn = receiverForm.querySelector('.submit-btn');
+
+    receiverForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const originalText = receiverSubmitBtn.innerText;
+      receiverSubmitBtn.innerText = 'Processing...';
+      receiverSubmitBtn.style.opacity = '0.8';
+      
+      const payload = {
+        fullName: document.getElementById('receiverFullName').value,
+        email: document.getElementById('receiverEmail').value,
+        phone: document.getElementById('receiverPhone').value,
+        bloodGroup: document.getElementById('receiverBloodGroup').value,
+        urgency: document.getElementById('receiverUrgency').value
+      };
+
+      try {
+        const response = await fetch('http://localhost:8080/api/receivers', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          receiverForm.reset();
+        } else {
+          alert('Failed to submit request. Please try again.');
+        }
+      } catch (err) {
+        console.error(err);
+        alert('An error occurred while connecting to the server.');
+      } finally {
+        receiverSubmitBtn.innerText = originalText;
+        receiverSubmitBtn.style.opacity = '1';
+      }
+    });
+
+    // Intersection Observer for Animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = "1";
+          entry.target.style.transform = "translateY(0)";
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    // Apply animation to cards
+    document.querySelectorAll('.feature-card').forEach((card, index) => {
+      card.style.opacity = "0";
+      card.style.transform = "translateY(30px)";
+      card.style.transition = `all 0.6s cubic-bezier(0.25, 0.8, 0.25, 1) ${index * 0.15}s`;
+      observer.observe(card);
+    });
+
+    // Splash Screen
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const splash = document.getElementById('splashScreen');
+        splash.style.opacity = '0';
+        splash.style.visibility = 'hidden';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
